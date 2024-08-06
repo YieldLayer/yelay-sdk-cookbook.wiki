@@ -1,5 +1,3 @@
-# Withdrawing from a Smart Vault
-
 This recipe explains how to withdraw assets from a smart vault using the Spool v2 SDK within a Next.js frontend project.
 We assume you have already set up your project, created a smart vault via [Spool's native Sepolia dApp](https://sepolia.dev.spool.fi/) and made a deposit into that smart vault (could be done using the deposit recipe).
 
