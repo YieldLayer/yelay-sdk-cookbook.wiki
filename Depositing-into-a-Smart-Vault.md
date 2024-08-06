@@ -1,5 +1,3 @@
-# Depositing into a Smart Vault
-
 This recipe explains how to deposit assets into a smart vault using the Spool v2 SDK within a Next.js frontend project.
 We assume you have already set up your project and created a smart vault (referred to as Smart Vault "My New Vault" in this example) via [Spool's native Sepolia dApp](https://sepolia.dev.spool.fi/).
 
