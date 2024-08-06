@@ -1,6 +1,6 @@
 # Spool V2 SDK Cookbook 🍲
 
-## Intoduction
+## Introduction
 
 Welcome to the Spool V2 SDK Cookbook! This cookbook is a guide to using the [Spool V2 SDK](https://www.npmjs.com/package/@spool.fi/spool-v2-sdk). It is a simple [Next.js](https://nextjs.org/) project, that allows you to test out the most common use cases when interacting with the Spool V2 protocol.
 
