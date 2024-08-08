@@ -25,14 +25,14 @@ This will install all the dependencies required to run the cookbook.
 Next, create a `.env` file in the root of the project, and fill in the following fields:
 
 ```bash
-SPOOL_SMART_VAULT_MANAGER_ADDRESS=0x...
-SEPOLIA_RPC_URL=your_rpc_url
-SEPOLIA_SUBGRAPH_URL=https://gateway-testnet-arbitrum.network.thegraph.com/api/$API_KEY/subgraphs/id/J5s1Q5ECEuvcyr8hfCVJxdebmwiQTGWbNGXu8GLfnSBj
+NEXT_PUBLIC_SPOOL_SMART_VAULT_MANAGER_ADDRESS=0x...
+NEXT_PUBLIC_SEPOLIA_RPC_URL=your_rpc_url
+NEXT_PUBLIC_SEPOLIA_SUBGRAPH_URL=https://gateway-testnet-arbitrum.network.thegraph.com/api/$API_KEY/subgraphs/id/J5s1Q5ECEuvcyr8hfCVJxdebmwiQTGWbNGXu8GLfnSBj
 ```
 
-- `SPOOL_SMART_VAULT_MANAGER_ADDRESS` is the address of the Spool SmartVaultManager contract on the network you want to interact with. For the Spool V2 Sepolia testnet, use the one, provided in the [Spool V2 SDK documentation](https://sdk-v2-docs.spool.fi/) under section "Setting up the SDK".
-- `SEPOLIA_RPC_URL` is the RPC URL for the Sepolia testnet.
-- `SEPOLIA_SUBGRAPH_URL` is the subgraph URL for the Sepolia testnet. Please, check the [Spool V2 SDK documentation](https://sdk-v2-docs.spool.fi/) to learn how to get the API key. You can find the info in the "Setting up the SDK" section, under "Decentralized subgraph option".
+- `NEXT_PUBLIC_SPOOL_SMART_VAULT_MANAGER_ADDRESS` is the address of the Spool SmartVaultManager contract on the network you want to interact with. For the Spool V2 Sepolia testnet, use the one, provided in the [Spool V2 SDK documentation](https://sdk-v2-docs.spool.fi/) under section "Setting up the SDK".
+- `NEXT_PUBLIC_SEPOLIA_RPC_URL` is the RPC URL for the Sepolia testnet.
+- `NEXT_PUBLIC_SEPOLIA_SUBGRAPH_URL` is the subgraph URL for the Sepolia testnet. Please, check the [Spool V2 SDK documentation](https://sdk-v2-docs.spool.fi/) to learn how to get the API key. You can find the info in the "Setting up the SDK" section, under "Decentralized subgraph option".
 
 ### Checking the Addresses
 
@@ -66,11 +66,15 @@ This will start the Next.js server, and you can access the cookbook at `http://l
 
 ### Minting Tokens for Testing
 
-Before you can start using the cookbook, you need to mint some Sepolia ETH to pay for the gas fees and another ERC20 token to deposit and withdraw.
+Before you can start using the cookbook, you need to get some Sepolia ETH to pay for the gas fees and mint an ERC20 token to deposit and withdraw.
 
 ### Mint Sepolia ETH
 
-TODO
+- Go to: https://testnetbridge.com/sepolia.
+- Connect your wallet where you hold sufficient ETH.
+- Enter an amount that yields a couple Sepolia ETH.
+- Confirm the transaction.
+- After that you can send Sepolia ETH to other wallets if you don't want to use the cookbook with the wallet you made the purchase with.
 
 ### Mint ERC20 Token
 
