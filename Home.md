@@ -7,7 +7,7 @@ Welcome to the Spool V2 SDK Cookbook! This cookbook is a guide to using the [Spo
 The cookbook currently contains recipes for the following use cases:
 - depositing,
 - withdrawing,
-- managing offchain rewards
+- managing offchain rewards,
 
 with more coming soon.
 
