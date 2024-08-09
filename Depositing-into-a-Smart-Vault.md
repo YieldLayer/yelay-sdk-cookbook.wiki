@@ -54,6 +54,8 @@ const fetchAllowance = useCallback(async () => {
 }, [account, checkAllowance, token.address]);
 ```
 
+![ApproveInput](https://github.com/solidant/spool-v2-sdk-cookbook/blob/main/wiki/images/ApproveInput.png)
+
 ### 2. Creating the Deposit Component
 
 After approving the SmartVaultManager contract to spend the assets on your behalf, you can deposit the assets into the smart vault. Create a component named `DepositInput.tsx` in the `components` directory.
@@ -112,7 +114,7 @@ const fetchAllowance = useCallback(async () => {
 When you try out the deposit functionality, you can see the deposit amount in the "Pending assets" section of the Balance Breakdown component on smart vault page, once you refresh the page.
 Also, the deposit NFT id will be displayed in the "Pending dNFTs" section.
 
-
+![DepositInput](https://github.com/solidant/spool-v2-sdk-cookbook/blob/main/wiki/images/DepositInput.png)
 
 ### 3. Processing the Deposit
 
