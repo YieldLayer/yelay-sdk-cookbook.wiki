@@ -29,10 +29,10 @@
 ### [Managing Offchain Rewards](https://github.com/solidant/spool-v2-sdk-cookbook/wiki/Managing-Offchain-Rewards)
 - [Prerequisites](https://github.com/solidant/spool-v2-sdk-cookbook/wiki/Managing-Offchain-Rewards#prerequisites)
 - [Step-by-Step Guide](https://github.com/solidant/spool-v2-sdk-cookbook/wiki/Managing-Offchain-Rewards#step-by-step-guide)
-  - [Adding New Reward Configuration](https://github.com/solidant/spool-v2-sdk-cookbook/wiki/Managing-Offchain-Rewards#1-adding-new-reward-configuration)
-  - [Displaying Existing Reward Configurations](https://github.com/solidant/spool-v2-sdk-cookbook/wiki/Managing-Offchain-Rewards#2-displaying-existing-reward-configurations)
-  - [Displaying Users that Have Received the Rewards](https://github.com/solidant/spool-v2-sdk-cookbook/wiki/Managing-Offchain-Rewards#3-displaying-users-that-have-received-the-rewards)
-  - [Changing Reward Rate of Existing Configurations](https://github.com/solidant/spool-v2-sdk-cookbook/wiki/Managing-Offchain-Rewards#4-changing-reward-rate-of-existing-configurations)
+  - [Adding New Reward Configuration](https://github.com/solidant/spool-v2-sdk-cookbook/wiki/Managing-Offchain-Rewards#adding-new-reward-configuration)
+  - [Displaying Existing Reward Configurations](https://github.com/solidant/spool-v2-sdk-cookbook/wiki/Managing-Offchain-Rewards#displaying-existing-reward-configurations)
+  - [Displaying Users that Have Received the Rewards](https://github.com/solidant/spool-v2-sdk-cookbook/wiki/Managing-Offchain-Rewards#displaying-users-that-have-received-the-rewards)
+  - [Changing Reward Rate of Existing Configurations](https://github.com/solidant/spool-v2-sdk-cookbook/wiki/Managing-Offchain-Rewards#changing-reward-rate-of-existing-configurations)
 
 ### Resources
 - [Spool V2 SDK Docs](https://sdk-v2-docs.spool.fi/)
