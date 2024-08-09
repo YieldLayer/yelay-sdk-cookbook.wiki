@@ -11,7 +11,7 @@ Before diving into the code, ensure you have done the following:
 
 ## Step-by-Step Guide
 
-### 1. Adding New Reward Configuration
+### Adding New Reward Configuration
 
 To add a new offchain reward configuration, you need to create a form where you can specify the reward parameters:
 - smart vault address the reward is for,
@@ -44,7 +44,7 @@ const handleAddReward = async () => {
 
 In the form, you will select the right smart vault (from which the connected address is the owner), set an arbitrary reward token name, the arbitrary amount of the offchain token you want to distribute and the end date of the distribution. Then call the handleAddReward function when the user submits the form. Metamask window will pop up to confirm the transaction and the reward gets added to the vault.
 
-### 2. Displaying Existing Reward Configurations
+### Displaying Existing Reward Configurations
 
 Once rewards are configured, you might want to view the existing configurations.
 Create a component named `RewardConfigurations.tsx` in the `components` directory to fetch and display the list of existing reward configurations for the vaults you own. What you need is to make a selector that allows you to choose one of the vaults you own and then display the reward configurations for that vault.
@@ -73,7 +73,7 @@ useEffect(() => {
 After you have added a new reward configuration, you can refresh the page, go to `RewardConfigurations` component. There, you can select the vault for which you want to see the reward configurations. The configurations will be displayed in a list.
 The list will feature active and expired configuration. You can simply check if the configuration is active by comparing its `endTime` value to current timestamp.
 
-### 3. Displaying Users that Have Received the Rewards
+### Displaying Users that Have Received the Rewards
 
 To track the users who have received rewards, you can create another component that lists these users along with the amounts they have received.
 Create a component named `UsersWithRewards.tsx` in the `components` directory and add a selector that allows you to choose one of the vaults you own. The component will display a list of users who have received rewards from the selected vault.
@@ -100,7 +100,7 @@ useEffect(() => {
 
 After you have selected a vault, the component will display a list of users who have received rewards from that vault, along with the reward name and its amount.
 
-### 4. Changing Reward Rate of Existing Configurations
+### Changing Reward Rate of Existing Configurations
 
 In this section, we will cover how to change the reward rate of existing configurations for a selected vault. This includes providing an interface to input the new reward rate and submitting the change.  
 
