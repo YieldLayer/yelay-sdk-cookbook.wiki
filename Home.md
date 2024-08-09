@@ -7,6 +7,7 @@ Welcome to the Spool V2 SDK Cookbook! This cookbook is a guide to using the [Spo
 The cookbook currently contains recipes for the following use cases:
 - depositing,
 - withdrawing,
+- managing offchain rewards
 
 with more coming soon.
 
@@ -94,4 +95,5 @@ In this example, we will mint the `USDC` token. To mint the `USDC` token:
 After you have minted the tokens, you can start using the cookbook.
 Run the Next.js server and navigate to `http://localhost:3000` in your browser.
 The page will display a list of smart vaults. You can click on a smart vault to view the details and perform actions like depositing and withdrawing.
+From the navigation bar, you can also go to the "Rewards" page, where you can manage offchain reward configurations of the vaults the connected address owns.
 On the right side of the navigation bar, you will see the "Connect Wallet" button. Click on it to connect your wallet using Metamask.
