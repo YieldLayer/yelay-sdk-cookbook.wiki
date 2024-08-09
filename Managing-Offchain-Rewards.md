@@ -120,7 +120,10 @@ const handleRecalculateClick = async () => {
                     ...rewardConfiguration,
                     rewardRate: newRewardRate
                 };
-                await SpoolSDK.mutations.rewards.recalculateOffchainRewards('offchain_s', updatedRewardConf)
+                const tx = await SpoolSDK.mutations.rewards.recalculateOffchainRewards('offchain_s', updatedRewardConf)
+                if (!tx.error){
+                    console.log('Reward rate recalculated successfully');
+                }
             } catch (error) {
                 console.error('Error adding reward:', error);
             } finally {
