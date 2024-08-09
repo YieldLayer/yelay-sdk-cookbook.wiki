@@ -44,6 +44,8 @@ const handleAddReward = async () => {
 
 In the form, you will select the right smart vault (from which the connected address is the owner), set an arbitrary reward token name, the arbitrary amount of the offchain token you want to distribute and the end date of the distribution. Then call the handleAddReward function when the user submits the form. Metamask window will pop up to confirm the transaction and the reward gets added to the vault.
 
+![AddRewardInput](https://github.com/solidant/spool-v2-sdk-cookbook/blob/main/wiki/images/AddRewardInput.png)
+
 ### Displaying Existing Reward Configurations
 
 Once rewards are configured, you might want to view the existing configurations.
@@ -73,6 +75,8 @@ useEffect(() => {
 After you have added a new reward configuration, you can refresh the page, go to `RewardConfigurations` component. There, you can select the vault for which you want to see the reward configurations. The configurations will be displayed in a list.
 The list will feature active and expired configuration. You can simply check if the configuration is active by comparing its `endTime` value to current timestamp.
 
+![RewardConfigurations](https://github.com/solidant/spool-v2-sdk-cookbook/blob/main/wiki/images/RewardConfigurations.png)
+
 ### Displaying Users that Have Received the Rewards
 
 To track the users who have received rewards, you can create another component that lists these users along with the amounts they have received.
@@ -99,6 +103,8 @@ useEffect(() => {
 ```
 
 After you have selected a vault, the component will display a list of users who have received rewards from that vault, along with the reward name and its amount.
+
+![UsersWithRewards](https://github.com/solidant/spool-v2-sdk-cookbook/blob/main/wiki/images/UsersWithRewards.png)
 
 ### Changing Reward Rate of Existing Configurations
 
@@ -134,3 +140,5 @@ const handleRecalculateClick = async () => {
 ```
 
 After you input the new reward rate and click the button, the Metamask window will pop up to confirm the transaction. The reward rate of the configuration will be updated. To see the changes, you can refresh the page and go to the `RewardConfigurations` component.
+
+![ChangeRewardRateInput](https://github.com/solidant/spool-v2-sdk-cookbook/blob/main/wiki/images/ChangeRewardRateInput.png)
