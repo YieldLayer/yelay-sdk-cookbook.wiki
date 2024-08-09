@@ -163,6 +163,8 @@ const handleWithdrawMax = async () => {
 
 When you try out the withdrawal functionality, you can see the withdrawal amount in the "Pending withdrawal" section of the Balance Breakdown component on smart vault page, once you refresh the page.
 
+![WithdrawInput](https://github.com/solidant/spool-v2-sdk-cookbook/blob/main/wiki/images/WithdrawInput.png)
+
 ### 2. Processing the Withdrawal
 
 **Note:** This step is not required for fast withdrawals.
@@ -235,3 +237,5 @@ useEffect(() => {
 ```
 
 Try out the withdrawal and claim functionality in your Next.js project. You should be able to withdraw assets from the smart vault and claim them successfully.
+
+![ClaimInput](https://github.com/solidant/spool-v2-sdk-cookbook/blob/main/wiki/images/ClaimInput.png)
