@@ -1,5 +1,5 @@
-This recipe will guide you through the process of managing offchain rewards for a vault using the Spool v2 SDK.
-We assume you have already set up your project, created a smart vault via [Spool's native Sepolia dApp](https://sepolia.dev.spool.fi/) and made a deposit into that vault, either using the dApp or using the [deposit recipe](https://github.com/solidant/spool-v2-sdk-cookbook/wiki/Depositing-into-a-Smart-Vault).
+This recipe will guide you through the process of managing offchain rewards for a vault using the Yelay SDK.
+We assume you have already set up your project, created a smart vault via [Yelay's native Sepolia dApp](https://sepolia.dev.spool.fi/) and made a deposit into that vault, either using the dApp or using the [deposit recipe](https://github.com/YieldLayer/yelay-sdk-cookbook/wiki/Depositing-into-a-Smart-Vault).
 
 ## Prerequisites
 
@@ -32,7 +32,7 @@ const handleAddReward = async () => {
                 setLoading(true);
                 const endTimeInSeconds = Math.floor(new Date(endTimestamp).getTime() / 1000);
                 const amountInUnits = parseUnits(amount, selected?.assetGroup.tokens[0].decimals);
-                await SpoolSDK.mutations.rewards.addOffChainReward('offchain_s', selectedAddress, tokenName, endTimeInSeconds, amountInUnits)
+                await yelaySDK.mutations.rewards.addOffChainReward('offchain_s', selectedAddress, tokenName, endTimeInSeconds, amountInUnits)
             } catch (error) {
                 console.error('Error adding reward:', error);
             } finally {
@@ -44,7 +44,7 @@ const handleAddReward = async () => {
 
 In the form, you will select the right smart vault (from which the connected address is the owner), set an arbitrary reward token name, the arbitrary amount of the offchain token you want to distribute and the end date of the distribution. Then call the handleAddReward function when the user submits the form. Metamask window will pop up to confirm the transaction and the reward gets added to the vault.
 
-![AddRewardInput](https://github.com/solidant/spool-v2-sdk-cookbook/blob/main/wiki/images/AddRewardInput.png)
+![AddRewardInput](https://github.com/YieldLayer/yelay-sdk-cookbook/blob/main/wiki/images/AddRewardInput.png)
 
 ### Displaying Existing Reward Configurations
 
@@ -59,7 +59,7 @@ useEffect(() => {
         const fetchConfigurations = async () => {
             if (selectedVault) {
                 try {
-                    const response = await spoolSDK.views.rewards.getAllRewardConfigs("offchain_s");
+                    const response = await yelaySDK.views.rewards.getAllRewardConfigs("offchain_s");
                     const filteredConfigurations = response.configurations.filter(config => config.vaultAddress === selectedVault);
                     setConfigurations(filteredConfigurations);
                 } catch (err) {
@@ -69,13 +69,13 @@ useEffect(() => {
         };
 
         fetchConfigurations();
-    }, [selectedVault, spoolSDK]);
+    }, [selectedVault, yelaySDK]);
 ```
 
 After you have added a new reward configuration, you can refresh the page, go to `RewardConfigurations` component. There, you can select the vault for which you want to see the reward configurations. The configurations will be displayed in a list.
 The list will feature active and expired configuration. You can simply check if the configuration is active by comparing its `endTime` value to current timestamp.
 
-![RewardConfigurations](https://github.com/solidant/spool-v2-sdk-cookbook/blob/main/wiki/images/RewardConfigurations.png)
+![RewardConfigurations](https://github.com/YieldLayer/yelay-sdk-cookbook/blob/main/wiki/images/RewardConfigurations.png)
 
 ### Displaying Users that Have Received the Rewards
 
@@ -89,7 +89,7 @@ useEffect(() => {
         const fetchRewards = async () => {
             if (selectedVault) {
                 try {
-                    const response = await spoolSDK.views.rewards.getOffChainRewards('offchain_s');
+                    const response = await yelaySDK.views.rewards.getOffChainRewards('offchain_s');
                     const filteredRewards = response.rewards.filter(reward => reward.vaultAddress === selectedVault);
                     setRewards(filteredRewards);
                 } catch (err) {
@@ -99,12 +99,12 @@ useEffect(() => {
         };
 
         fetchRewards();
-    }, [selectedVault, spoolSDK]);
+    }, [selectedVault, yelaySDK]);
 ```
 
 After you have selected a vault, the component will display a list of users who have received rewards from that vault, along with the reward name and its amount.
 
-![UsersWithRewards](https://github.com/solidant/spool-v2-sdk-cookbook/blob/main/wiki/images/UsersWithRewards.png)
+![UsersWithRewards](https://github.com/YieldLayer/yelay-sdk-cookbook/blob/main/wiki/images/UsersWithRewards.png)
 
 ### Changing Reward Rate of Existing Configurations
 
@@ -113,7 +113,7 @@ In this section, we will cover how to change the reward rate of existing configu
 #### Changing Reward Rate
 To change the reward rate of an existing configuration, we use the `ChangeRewardRateInput` component.
 This component provides an input field for the new reward rate and a button to submit the change. We are going to include the component in the `RewardConfigurations` component. The component should receive the existing reward configuration as a prop.
-On button click, the `handleRecalculateClick` function is called to change the reward rate of the configuration. The function calls the `recalculateOffchainRewards` mutation from the Spool SDK, passing the new reward rate and the updated offchain reward configuration, along with the statically set network name.
+On button click, the `handleRecalculateClick` function is called to change the reward rate of the configuration. The function calls the `recalculateOffchainRewards` mutation from the Yelay SDK, passing the new reward rate and the updated offchain reward configuration, along with the statically set network name.
 The component can then be included in each row of the reward configurations list.
     
 ```typescript
@@ -126,7 +126,7 @@ const handleRecalculateClick = async () => {
                     ...rewardConfiguration,
                     rewardRate: newRewardRate
                 };
-                const tx = await SpoolSDK.mutations.rewards.recalculateOffchainRewards('offchain_s', updatedRewardConf)
+                const tx = await yelaySDK.mutations.rewards.recalculateOffchainRewards('offchain_s', updatedRewardConf)
                 if (!tx.error){
                     console.log('Reward rate recalculated successfully');
                 }
@@ -141,4 +141,4 @@ const handleRecalculateClick = async () => {
 
 After you input the new reward rate and click the button, the Metamask window will pop up to confirm the transaction. The reward rate of the configuration will be updated. To see the changes, you can refresh the page and go to the `RewardConfigurations` component.
 
-![ChangeRewardRateInput](https://github.com/solidant/spool-v2-sdk-cookbook/blob/main/wiki/images/ChangeRewardRateInput.png)
+![ChangeRewardRateInput](https://github.com/YieldLayer/yelay-sdk-cookbook/blob/main/wiki/images/ChangeRewardRateInput.png)
