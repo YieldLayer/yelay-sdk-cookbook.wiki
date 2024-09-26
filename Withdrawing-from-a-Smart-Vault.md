@@ -1,12 +1,12 @@
-This recipe explains how to withdraw assets from a smart vault using the Spool v2 SDK within a Next.js frontend project.
-We assume you have already set up your project, created a smart vault via [Spool's native Sepolia dApp](https://sepolia.dev.spool.fi/) and made a deposit into that smart vault (could be done using the deposit recipe).
+This recipe explains how to withdraw assets from a smart vault using the Yelay SDK within a Next.js frontend project.
+We assume you have already set up your project, created a smart vault via [Yelay's native Sepolia dApp](https://sepolia.dev.spool.fi/) and made a deposit into that smart vault (could be done using the deposit recipe).
 
 ## Prerequisites
 
 Before diving into the code, ensure you have done the following:
 
 1. Cloned this repository and installed the dependencies.
-2. Configured the Spool SDK using Sepolia contract addresses and .env file with the necessary environment variables.
+2. Configured the Yelay SDK using Sepolia contract addresses and .env file with the necessary environment variables.
 3. Created the smart vault and noted its address.
 4. Made a deposit into that smart vault.
 
@@ -31,12 +31,12 @@ const handleWithdraw = async () => {
         if (!account) {
             throw new Error("No account")
         }
-        const redeemBag = await SpoolSDK.views.userInfo.getMinimumBurnRedeemBag({
+        const redeemBag = await yelaySDK.views.userInfo.getMinimumBurnRedeemBag({
             userAddress: account.toLowerCase(),
             vaultAddress: smartVaultAddress,
             assetsToWithdraw: [+amount]
         })
-        const tx = await SpoolSDK.mutations.withdraw.redeem(redeemBag, account, false)
+        const tx = await yelaySDK.mutations.withdraw.redeem(redeemBag, account, false)
         await tx.wait()
     }
     catch (err) {
@@ -53,7 +53,7 @@ To check the maximum amount of assets that can be withdrawn from the smart vault
 ```tsx
 useEffect(() => {
     const fetchWithdrawable = async () => {
-        const balanceBreakdownbalanceBreakdown = await SpoolSDK.views.userInfo.getUserBalanceBreakdown({
+        const balanceBreakdownbalanceBreakdown = await yelaySDK.views.userInfo.getUserBalanceBreakdown({
             userAddress: account?.toLowerCase() || "0x0",
             vaultAddress: smartVaultAddress
         })
@@ -78,11 +78,11 @@ const handleWithdrawMax = async () => {
             if (!account) {
                 throw new Error("No account")
             }
-            const redeemBag = await SpoolSDK.views.userInfo.getMaxRedeemBag({
+            const redeemBag = await yelaySDK.views.userInfo.getMaxRedeemBag({
                 userAddress: account.toLowerCase(),
                 vaultAddress: smartVaultAddress
             })
-            const tx = await SpoolSDK.mutations.withdraw.redeem(redeemBag, account, false)
+            const tx = await yelaySDK.mutations.withdraw.redeem(redeemBag, account, false)
             const recpt = await tx.wait()
             console.log("log", recpt)
         }
@@ -110,17 +110,17 @@ const handleWithdraw = async () => {
         if (!account) {
             throw new Error("No account")
         }
-        const redeemBag = await SpoolSDK.views.userInfo.getMinimumBurnRedeemBag({
+        const redeemBag = await yelaySDK.views.userInfo.getMinimumBurnRedeemBag({
             userAddress: account.toLowerCase(),
             vaultAddress: smartVaultAddress,
             assetsToWithdraw: [+amount]
         })
         if(fastWithdraw){
-            const tx = await SpoolSDK.mutations.withdraw.redeemFast(redeemBag, account, await latestBlock())
+            const tx = await yelaySDK.mutations.withdraw.redeemFast(redeemBag, account, await latestBlock())
             await tx.wait()
         }
         else {
-            const tx = await SpoolSDK.mutations.withdraw.redeem(redeemBag, account, false)
+            const tx = await yelaySDK.mutations.withdraw.redeem(redeemBag, account, false)
             await tx.wait()
         }
     }
@@ -139,16 +139,16 @@ const handleWithdrawMax = async () => {
         if (!account) {
             throw new Error("No account")
         }
-        const redeemBag = await SpoolSDK.views.userInfo.getMaxRedeemBag({
+        const redeemBag = await yelaySDK.views.userInfo.getMaxRedeemBag({
             userAddress: account.toLowerCase(),
             vaultAddress: smartVaultAddress
         })
         if(fastWithdraw){
-            const tx = await SpoolSDK.mutations.withdraw.redeemFast(redeemBag, account, await latestBlock())
+            const tx = await yelaySDK.mutations.withdraw.redeemFast(redeemBag, account, await latestBlock())
             await tx.wait()
         }
         else {
-            const tx = await SpoolSDK.mutations.withdraw.redeem(redeemBag, account, false)
+            const tx = await yelaySDK.mutations.withdraw.redeem(redeemBag, account, false)
             await tx.wait()
         }
     }
@@ -163,17 +163,17 @@ const handleWithdrawMax = async () => {
 
 When you try out the withdrawal functionality, you can see the withdrawal amount in the "Pending withdrawal" section of the Balance Breakdown component on smart vault page, once you refresh the page.
 
-![WithdrawInput](https://github.com/solidant/spool-v2-sdk-cookbook/blob/main/wiki/images/WithdrawInput.png)
+![WithdrawInput](https://github.com/YieldLayer/yelay-sdk-cookbook/blob/main/wiki/images/WithdrawInput.png)
 
 ### 2. Processing the Withdrawal
 
 **Note:** This step is not required for fast withdrawals.
 
-After initiating the regular withdrawal, you need to manually run the `flush->doHardWork->sync` workflow for handling deposits and withdrawals in Spool on Sepolia.
+After initiating the regular withdrawal, you need to manually run the `flush->doHardWork->sync` workflow for handling deposits and withdrawals in Yelay on Sepolia.
 On the mainnet, this process is automated, but on Sepolia, you have to run the workflow manually.
-You can read more about the workflow in the [Spool V2 SDK docs](https://sdk-v2-docs.spool.fi/).
+You can read more about the workflow in the [Yelay V2 SDK docs](https://sdk.yelay.io/).
 
-To do that, you have to use the [Spool V2 Testnet: Utils](https://github.com/SpoolFi/spool-v2-testnet-utils).
+To do that, you have to use the [Yelay Testnet: Utils](https://github.com/SpoolFi/spool-v2-testnet-utils).
 Clone the repository and follow the instructions in the README to set up the environment and run the workflow.
 Specifically, you will need to run the `full` script with your smart vault address as an argument to execute the workflow for the smart vault.
 
@@ -198,12 +198,12 @@ const handleClaim = async () => {
         if (!account) {
             throw new Error("No account")
         }
-        const balanceBreakdown = await SpoolSDK.views.userInfo.getUserBalanceBreakdown({
+        const balanceBreakdown = await yelaySDK.views.userInfo.getUserBalanceBreakdown({
             userAddress: account.toLowerCase(),
             vaultAddress: smartVaultAddress
         })
         const claimableWNFTs = balanceBreakdown.claimableWNFTs
-        const tx = await SpoolSDK.mutations.withdraw.claimWithdrawal(
+        const tx = await yelaySDK.mutations.withdraw.claimWithdrawal(
             smartVaultAddress,
             claimableWNFTs.map(wNFT => wNFT.nftId),
             claimableWNFTs.map(input => 1000000),
@@ -225,7 +225,7 @@ Add another function to check if the user has any claimable wNFTs before enablin
 ```tsx
 useEffect(() => {
         const fetchClaimable = async () => {
-            const balanceBreakdown = await SpoolSDK.views.userInfo.getUserBalanceBreakdown({
+            const balanceBreakdown = await yelaySDK.views.userInfo.getUserBalanceBreakdown({
                 userAddress: account?.toLowerCase() || "0x0",
                 vaultAddress: smartVaultAddress
             })
@@ -238,4 +238,4 @@ useEffect(() => {
 
 Try out the withdrawal and claim functionality in your Next.js project. You should be able to withdraw assets from the smart vault and claim them successfully.
 
-![ClaimInput](https://github.com/solidant/spool-v2-sdk-cookbook/blob/main/wiki/images/ClaimInput.png)
+![ClaimInput](https://github.com/YieldLayer/yelay-sdk-cookbook/blob/main/wiki/images/ClaimInput.png)
