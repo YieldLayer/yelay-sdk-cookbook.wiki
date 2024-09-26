@@ -1,19 +1,19 @@
-This recipe explains how to deposit assets into a smart vault using the Spool v2 SDK within a Next.js frontend project.
-We assume you have already set up your project and created a smart vault (referred to as Smart Vault "My New Vault" in this example) via [Spool's native Sepolia dApp](https://sepolia.dev.spool.fi/).
+This recipe explains how to deposit assets into a smart vault using the Yelay SDK within a Next.js frontend project.
+We assume you have already set up your project and created a smart vault (referred to as Smart Vault "My New Vault" in this example) via [Yelay's native Sepolia dApp](https://sepolia.dev.spool.fi/).
 
 ## Prerequisites
 
 Before diving into the code, ensure you have done the following:
 
 1. Cloned this repository and installed the dependencies.
-2. Configured the Spool SDK using Sepolia contract addresses and .env file with the necessary environment variables.
+2. Configured the Yelay SDK using Sepolia contract addresses and .env file with the necessary environment variables.
 3. Created the smart vault and noted its address.
 
 ## Step-by-Step Guide
 
 ### 1. Creating the Approve Component
 
-Before depositing assets into a smart vault, you need to approve the Spool SmartVaultManager contract to spend the assets on your behalf. Create a component named `ApproveInput.tsx` in the `components` directory.
+Before depositing assets into a smart vault, you need to approve the Yelay SmartVaultManager contract to spend the assets on your behalf. Create a component named `ApproveInput.tsx` in the `components` directory.
 Add the input field for the approval amount and a button to trigger the approval process.
 Call the `handleApprove` on button click to approve the SmartVaultManager contract to spend the specified amount of assets.
 The `approve` function accepts the token address and the amount to approve in the smallest unit of the token as arguments.
@@ -54,7 +54,7 @@ const fetchAllowance = useCallback(async () => {
 }, [account, checkAllowance, token.address]);
 ```
 
-![ApproveInput](https://github.com/solidant/spool-v2-sdk-cookbook/blob/main/wiki/images/ApproveInput.png)
+![ApproveInput](https://github.com/YieldLayer/yelay-sdk-cookbook/blob/main/wiki/images/ApproveInput.png)
 
 ### 2. Creating the Deposit Component
 
@@ -78,7 +78,7 @@ const handleDeposit = async () => {
             referral: ethers.constants.AddressZero,
             doFlush: false,
         };
-        const tx = await SpoolSDK.mutations.swapAndDeposit.deposit(depositBag)
+        const tx = await yelaySDK.mutations.swapAndDeposit.deposit(depositBag)
         await tx.wait();
     }
     finally {
@@ -114,15 +114,15 @@ const fetchAllowance = useCallback(async () => {
 When you try out the deposit functionality, you can see the deposit amount in the "Pending assets" section of the Balance Breakdown component on smart vault page, once you refresh the page.
 Also, the deposit NFT id will be displayed in the "Pending dNFTs" section.
 
-![DepositInput](https://github.com/solidant/spool-v2-sdk-cookbook/blob/main/wiki/images/DepositInput.png)
+![DepositInput](https://github.com/YieldLayer/yelay-sdk-cookbook/blob/main/wiki/images/DepositInput.png)
 
 ### 3. Processing the Deposit
 
-After you deposit the assets into the smart vault, you have to manually run the `flush->doHardWork->sync` workflow for handling deposits and withdraws in Spool.
+After you deposit the assets into the smart vault, you have to manually run the `flush->doHardWork->sync` workflow for handling deposits and withdraws in Yelay.
 On the mainnet, this process is automated, but on the Sepolia, you have to run the workflow manually.
-You can read more about the workflow in the [Spool V2 SDK docs](https://sdk-v2-docs.spool.fi/).
+You can read more about the workflow in the [Yelay SDK docs](https://sdk.yelay.io/).
 
-To do that, you have to use the [Spool V2 Testnet: Utils](https://github.com/SpoolFi/spool-v2-testnet-utils).
+To do that, you have to use the [Yelay Testnet: Utils](https://github.com/SpoolFi/spool-v2-testnet-utils).
 Clone the repository and follow the instructions in the README to set up the environment and run the workflow.
 Specifically, you will need to run the `full` script with your smart vault address as an argument to execute the workflow for the smart vault.
 
