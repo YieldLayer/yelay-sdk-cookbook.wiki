@@ -1,8 +1,8 @@
-# Spool V2 SDK Cookbook 🍲
+# Yelay SDK Cookbook 🍲
 
 ## Introduction
 
-Welcome to the Spool V2 SDK Cookbook! This cookbook is a guide to using the [Spool V2 SDK](https://www.npmjs.com/package/@spool.fi/spool-v2-sdk). It is a simple [Next.js](https://nextjs.org/) project, that allows you to test out the most common use cases when interacting with the Spool V2 protocol.
+Welcome to the Yelay SDK Cookbook! This cookbook is a guide to using the [Yelay SDK](https://www.npmjs.com/package/@spool.fi/spool-v2-sdk). It is a simple [Next.js](https://nextjs.org/) project, that allows you to test out the most common use cases when interacting with the Yelay protocol.
 
 The cookbook currently contains recipes for the following use cases:
 - depositing,
@@ -26,19 +26,19 @@ This will install all the dependencies required to run the cookbook.
 Next, create a `.env` file in the root of the project, and fill in the following fields:
 
 ```bash
-NEXT_PUBLIC_SPOOL_SMART_VAULT_MANAGER_ADDRESS=0x...
+NEXT_PUBLIC_YELAY_SMART_VAULT_MANAGER_ADDRESS=0x...
 NEXT_PUBLIC_SEPOLIA_RPC_URL=your_rpc_url
 NEXT_PUBLIC_SEPOLIA_SUBGRAPH_URL=https://gateway-testnet-arbitrum.network.thegraph.com/api/$API_KEY/subgraphs/id/J5s1Q5ECEuvcyr8hfCVJxdebmwiQTGWbNGXu8GLfnSBj
 ```
 
-- `NEXT_PUBLIC_SPOOL_SMART_VAULT_MANAGER_ADDRESS` is the address of the Spool SmartVaultManager contract on the network you want to interact with. For the Spool V2 Sepolia testnet, use the one, provided in the [Spool V2 SDK documentation](https://sdk-v2-docs.spool.fi/) under section "Setting up the SDK".
+- `NEXT_PUBLIC_YELAY_SMART_VAULT_MANAGER_ADDRESS` is the address of the Yelay SmartVaultManager contract on the network you want to interact with. For the Yelay Sepolia testnet, use the one, provided in the [Yelay SDK documentation](https://sdk.yelay.io/) under section "Setting up the SDK".
 - `NEXT_PUBLIC_SEPOLIA_RPC_URL` is the RPC URL for the Sepolia testnet.
-- `NEXT_PUBLIC_SEPOLIA_SUBGRAPH_URL` is the subgraph URL for the Sepolia testnet. Please, check the [Spool V2 SDK documentation](https://sdk-v2-docs.spool.fi/) to learn how to get the API key. You can find the info in the "Setting up the SDK" section, under "Decentralized subgraph option".
+- `NEXT_PUBLIC_SEPOLIA_SUBGRAPH_URL` is the subgraph URL for the Sepolia testnet. Please, check the [Yelay SDK documentation](https://sdk.yelay.io/) to learn how to get the API key. You can find the info in the "Setting up the SDK" section, under "Decentralized subgraph option".
 
 ### Checking the Addresses
 
-Before you run the cookbook, you need to check the addresses of the smart contracts on the Sepolia testnet. You can find the current addresses in the [Spool V2 SDK documentation](https://sdk-v2-docs.spool.fi/) under the "Setting up the SDK" section, specifically under "Example 2: test Spool integration on Sepolia testnet" subsection.
-Go to `src/context.SpoolSDKContext.ts` and verify the addresses of the smart contracts in the `contractAddresses` object match with the ones from the documentation.
+Before you run the cookbook, you need to check the addresses of the smart contracts on the Sepolia testnet. You can find the current addresses in the [Yelay documentation](https://sdk.yelay.io/) under the "Setting up the SDK" section, specifically under "Example 2: test Yelay integration on Sepolia testnet" subsection.
+Go to `src/context.YelaySDKContext.ts` and verify the addresses of the smart contracts in the `contractAddresses` object match with the ones from the documentation.
 
 ```typescript
 const contractAddresses = {
