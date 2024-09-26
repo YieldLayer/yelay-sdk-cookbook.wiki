@@ -35,6 +35,6 @@
   - [Changing Reward Rate of Existing Configurations](https://github.com/YieldLayer/yelay-sdk-cookbook/wiki/Managing-Offchain-Rewards#changing-reward-rate-of-existing-configurations)
 
 ### Resources
-- [Spool V2 SDK Docs](https://sdk.yelay.io/)
-- [Spool V2 Testnet: Utils](https://github.com/SpoolFi/spool-v2-testnet-utils)
+- [Yelay SDK Docs](https://sdk.yelay.io/)
+- [Yelay Testnet: Utils](https://github.com/SpoolFi/spool-v2-testnet-utils)
 - [Sepolia dApp](https://sepolia.dev.spool.fi/)
